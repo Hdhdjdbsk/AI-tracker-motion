@@ -19,3 +19,40 @@
 
 /* V4: use available viewport and avoid relying on a library-only connection constant */
 @media(max-width:649px){main:has(#sessionView:not(.hidden)){padding:6px 8px calc(12px + env(safe-area-inset-bottom));}.topbar:has(~ main #sessionView:not(.hidden)){height:54px;padding:6px 12px}.camera-wrap{height:calc(100svh - 300px);min-height:300px;width:100%;margin:6px 0 8px;border-radius:12px}.camera-wrap video,.camera-wrap canvas{object-fit:contain}.session-title h1{font-size:26px}.camera-help{font-size:10px;margin-bottom:6px}.demo-btn{padding:9px;margin-bottom:8px}.live-stats div{padding:9px}.live-stats strong{font-size:22px}.feedback{padding:9px;margin:7px 0;min-height:38px}.session-actions{margin-top:9px}}
+
+/* Anime ninja coach: visible, exercise-specific motion */
+.coach-svg{display:block;width:100%;height:100%;min-height:190px;overflow:hidden}
+.coach-figure{transform-box:view-box;transform-origin:150px 100px;will-change:transform}
+#ninjaHead,#ninjaTorso,#ninjaFrontArm,#ninjaBackArm,#ninjaFrontLeg,#ninjaBackLeg{transform-box:fill-box;will-change:transform}
+#ninjaHead{transform-origin:50% 85%}#ninjaTorso{transform-origin:50% 80%}
+#ninjaFrontArm,#ninjaBackArm{transform-origin:15% 20%}#ninjaFrontLeg,#ninjaBackLeg{transform-origin:50% 5%}
+.demo-push-ups #coachFigure,.demo-knee-push-ups #coachFigure,.demo-diamond-push-ups #coachFigure,.demo-plank #coachFigure,.demo-mountain-climbers #coachFigure,.demo-pike-push-ups #coachFigure{animation:ninja-floor-pose 2.2s ease-in-out infinite}
+.demo-push-ups #ninjaTorso,.demo-knee-push-ups #ninjaTorso,.demo-diamond-push-ups #ninjaTorso{animation:ninja-push 1.6s ease-in-out infinite}
+.demo-push-ups #ninjaFrontArm,.demo-knee-push-ups #ninjaFrontArm,.demo-diamond-push-ups #ninjaFrontArm{animation:ninja-arm-push 1.6s ease-in-out infinite}
+.demo-squats #ninjaTorso,.demo-wall-sit #ninjaTorso{animation:ninja-squat 2s ease-in-out infinite}
+.demo-squats #ninjaHead,.demo-wall-sit #ninjaHead{animation:ninja-head-bob 2s ease-in-out infinite}
+.demo-squats #ninjaFrontLeg,.demo-squats #ninjaBackLeg,.demo-lunges #ninjaFrontLeg,.demo-lunges #ninjaBackLeg{animation:ninja-knee-bend 2s ease-in-out infinite}
+.demo-lunges #ninjaTorso{animation:ninja-lunge 2s ease-in-out infinite}
+.demo-crunches #ninjaTorso,.demo-sit-ups #ninjaTorso,.demo-bicycle-crunches #ninjaTorso{animation:ninja-crunch 1.8s ease-in-out infinite}
+.demo-glute-bridges #coachFigure{animation:ninja-bridge 1.8s ease-in-out infinite}
+.demo-jumping-jacks #coachFigure{animation:ninja-jack 1.5s ease-in-out infinite}
+.demo-high-knees #ninjaFrontLeg,.demo-mountain-climbers #ninjaFrontLeg{animation:ninja-run-a .65s ease-in-out infinite alternate}
+.demo-high-knees #ninjaBackLeg,.demo-mountain-climbers #ninjaBackLeg{animation:ninja-run-b .65s ease-in-out infinite alternate}
+.demo-high-knees #ninjaFrontArm,.demo-jumping-jacks #ninjaFrontArm{animation:ninja-arm-swing .75s ease-in-out infinite alternate}
+.demo-burpees #coachFigure{animation:ninja-burpee 2.4s ease-in-out infinite}
+.demo-burpees #ninjaTorso{animation:ninja-squat 2.4s ease-in-out infinite}
+.demo-paused #coachFigure,.demo-paused #coachFigure *{animation-play-state:paused!important}
+@keyframes ninja-floor-pose{0%,100%{transform:translate(0,16px) rotate(65deg) scale(.88)}50%{transform:translate(0,16px) rotate(65deg) scale(.88)}}
+@keyframes ninja-push{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes ninja-arm-push{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(20deg)}}
+@keyframes ninja-squat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(17px) rotate(7deg)}}
+@keyframes ninja-head-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+@keyframes ninja-knee-bend{0%,100%{transform:rotate(0)}50%{transform:rotate(28deg)}}
+@keyframes ninja-lunge{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translate(-8px,10px) rotate(-8deg)}}
+@keyframes ninja-crunch{0%,100%{transform:rotate(0)}50%{transform:rotate(-25deg) translateY(5px)}}
+@keyframes ninja-bridge{0%,100%{transform:translateY(9px) rotate(0)}50%{transform:translateY(-13px) rotate(-5deg)}}
+@keyframes ninja-jack{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.06)}}
+@keyframes ninja-run-a{from{transform:rotate(-22deg)}to{transform:rotate(28deg)}}
+@keyframes ninja-run-b{from{transform:rotate(25deg)}to{transform:rotate(-25deg)}}
+@keyframes ninja-arm-swing{from{transform:rotate(-28deg)}to{transform:rotate(32deg)}}
+@keyframes ninja-burpee{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(16px) scale(.94)}65%{transform:translateY(6px) scale(.98)}}
