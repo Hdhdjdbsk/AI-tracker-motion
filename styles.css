@@ -190,3 +190,72 @@
 @keyframes supine-bridge{0%,100%{transform:translateY(7px)}50%{transform:translateY(-13px)}}
 @keyframes supine-knee{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
 @keyframes pike-hips{0%,100%{transform:rotate(-12deg) translateY(-3px)}50%{transform:rotate(-23deg) translateY(-8px)}}
+
+
+/* V10: articulated push-up cycle. Arms are split at the elbows so the
+   shoulder and forearm can move independently instead of rotating as one bar. */
+.coach-visual.demo-push-ups #floorTorso,
+.coach-visual.demo-knee-push-ups #floorTorso,
+.coach-visual.demo-diamond-push-ups #floorTorso {
+  animation: v10-push-torso 2.2s cubic-bezier(.45,0,.55,1) infinite;
+  transform-origin: 165px 126px;
+}
+.coach-visual.demo-push-ups #floorHead,
+.coach-visual.demo-knee-push-ups #floorHead,
+.coach-visual.demo-diamond-push-ups #floorHead {
+  animation: v10-push-head 2.2s cubic-bezier(.45,0,.55,1) infinite;
+}
+.coach-visual.demo-push-ups #floorFrontArm,
+.coach-visual.demo-push-ups #floorBackArm,
+.coach-visual.demo-knee-push-ups #floorFrontArm,
+.coach-visual.demo-knee-push-ups #floorBackArm,
+.coach-visual.demo-diamond-push-ups #floorFrontArm,
+.coach-visual.demo-diamond-push-ups #floorBackArm {
+  animation: v10-push-upper-arm 2.2s cubic-bezier(.45,0,.55,1) infinite;
+}
+#floorFrontArm,#floorBackArm { transform-box:view-box; }
+#floorFrontForearm,#floorBackForearm {
+  transform-box:view-box;
+  transform-origin: 112px 135px;
+}
+.coach-visual.demo-push-ups #floorFrontForearm,
+.coach-visual.demo-push-ups #floorBackForearm,
+.coach-visual.demo-knee-push-ups #floorFrontForearm,
+.coach-visual.demo-knee-push-ups #floorBackForearm,
+.coach-visual.demo-diamond-push-ups #floorFrontForearm,
+.coach-visual.demo-diamond-push-ups #floorBackForearm {
+  animation: v10-push-forearm 2.2s cubic-bezier(.45,0,.55,1) infinite;
+}
+.coach-visual.demo-push-ups #floorFrontLeg,
+.coach-visual.demo-push-ups #floorLegBack,
+.coach-visual.demo-knee-push-ups #floorFrontLeg,
+.coach-visual.demo-knee-push-ups #floorLegBack,
+.coach-visual.demo-diamond-push-ups #floorFrontLeg,
+.coach-visual.demo-diamond-push-ups #floorLegBack {
+  animation: v10-push-legs 2.2s cubic-bezier(.45,0,.55,1) infinite;
+}
+@keyframes v10-push-torso {
+  0%,15%,100% { transform:translateY(0) rotate(0deg); }
+  42%,58% { transform:translateY(10px) rotate(2deg); }
+  82% { transform:translateY(0) rotate(0deg); }
+}
+@keyframes v10-push-head {
+  0%,15%,100% { transform:translateY(0); }
+  42%,58% { transform:translateY(8px); }
+  82% { transform:translateY(0); }
+}
+@keyframes v10-push-upper-arm {
+  0%,15%,100% { transform:rotate(0deg); }
+  42%,58% { transform:rotate(17deg); }
+  82% { transform:rotate(0deg); }
+}
+@keyframes v10-push-forearm {
+  0%,15%,100% { transform:rotate(0deg); }
+  42%,58% { transform:rotate(-28deg); }
+  82% { transform:rotate(0deg); }
+}
+@keyframes v10-push-legs {
+  0%,15%,100% { transform:translateY(0); }
+  42%,58% { transform:translateY(3px); }
+  82% { transform:translateY(0); }
+}

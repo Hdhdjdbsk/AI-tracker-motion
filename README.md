@@ -36,3 +36,9 @@ Version 5 update: added exercise-specific looping animated visual guides, phase 
 - Added independent joint movement for push-ups, squats, lunges, jumping jacks, high knees, mountain climbers, crunches, bridges and related exercises.
 - Preserved the camera pose tracker, workout history and existing workout flows.
 - Bumped the service-worker cache to `ai-motion-v9`.
+
+
+## V10 animation correction
+- Rebuilt push-up, knee push-up, and diamond push-up arm artwork with separate upper-arm and forearm segments.
+- Added coordinated elbow flexion, torso/head descent, and aligned leg movement for a clearer full-body push-up cycle.
+- Preserved the existing pose tracker, workout history, and app features.
