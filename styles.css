@@ -8,3 +8,5 @@
 
 /* V4: use available viewport and avoid relying on a library-only connection constant */
 @media(max-width:649px){main:has(#sessionView:not(.hidden)){padding:6px 8px calc(12px + env(safe-area-inset-bottom));}.topbar:has(~ main #sessionView:not(.hidden)){height:54px;padding:6px 12px}.camera-wrap{height:calc(100svh - 300px);min-height:300px;width:100%;margin:6px 0 8px;border-radius:12px}.camera-wrap video,.camera-wrap canvas{object-fit:contain}.session-title h1{font-size:26px}.camera-help{font-size:10px;margin-bottom:6px}.demo-btn{padding:9px;margin-bottom:8px}.live-stats div{padding:9px}.live-stats strong{font-size:22px}.feedback{padding:9px;margin:7px 0;min-height:38px}.session-actions{margin-top:9px}}
+
+.session-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 4px}.session-tools .demo-btn{margin:0;flex:1}.voice-toggle{display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--muted);font-size:12px;font-weight:700}.voice-toggle input{accent-color:var(--green);width:17px;height:17px}
