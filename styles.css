@@ -5,3 +5,6 @@
 /* V3: use the available phone viewport for camera training */
 @media(max-width:649px){main:has(#sessionView:not(.hidden)){max-width:none;width:100%;padding:10px 10px calc(24px + env(safe-area-inset-bottom));}.camera-wrap{width:100%;height:calc(100svh - 285px);min-height:320px;max-height:none;aspect-ratio:auto;margin:8px 0 10px;border-radius:14px}.camera-wrap video,.camera-wrap canvas{object-fit:contain}.camera-help{margin-bottom:8px}.session-title h1{font-size:30px}}
 @media(min-width:650px){main:has(#sessionView:not(.hidden)){max-width:1100px}.camera-wrap{height:min(76vh,820px);max-height:none;aspect-ratio:4/3}}
+
+/* V4: use available viewport and avoid relying on a library-only connection constant */
+@media(max-width:649px){main:has(#sessionView:not(.hidden)){padding:6px 8px calc(12px + env(safe-area-inset-bottom));}.topbar:has(~ main #sessionView:not(.hidden)){height:54px;padding:6px 12px}.camera-wrap{height:calc(100svh - 300px);min-height:300px;width:100%;margin:6px 0 8px;border-radius:12px}.camera-wrap video,.camera-wrap canvas{object-fit:contain}.session-title h1{font-size:26px}.camera-help{font-size:10px;margin-bottom:6px}.demo-btn{padding:9px;margin-bottom:8px}.live-stats div{padding:9px}.live-stats strong{font-size:22px}.feedback{padding:9px;margin:7px 0;min-height:38px}.session-actions{margin-top:9px}}

@@ -16,3 +16,6 @@ This is a Progressive Web App designed for Android Chrome. It uses the front cam
 - Pose estimation is a prototype, not a validated trainer. Rep detection and cues are heuristic and may miscount, especially for burpees, bicycle crunches, mountain climbers, and exercises where the body is partly hidden. The app cannot reliably judge every safety-critical technique issue.
 - Use the side view for push-ups, planks, bridges, crunches, sit-ups and wall sits; use a front view for jumping jacks and high knees. Keep the relevant joints visible and the phone stable.
 - Workout history is stored in this browser's local storage. Clearing browser site data removes it.
+
+
+V4 stability fix: skeleton connections are defined locally rather than relying on a non-existent PoseLandmarker.POSE_CONNECTIONS property in the Tasks Vision API. This prevents drawing from throwing during every inference frame. Cache name bumped to ai-motion-v4.
