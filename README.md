@@ -42,3 +42,10 @@ Version 5 update: added exercise-specific looping animated visual guides, phase 
 - Rebuilt push-up, knee push-up, and diamond push-up arm artwork with separate upper-arm and forearm segments.
 - Added coordinated elbow flexion, torso/head descent, and aligned leg movement for a clearer full-body push-up cycle.
 - Preserved the existing pose tracker, workout history, and app features.
+
+
+## V11 — Miku Nakano-inspired anime trainer
+- Reworked the demonstration character with a dark-blue bob hairstyle, blue eyes, headphone details, and a blue athletic outfit palette inspired by Miku Nakano.
+- Kept the existing articulated exercise poses and V10 push-up movement logic.
+- Updated the service-worker cache name to `ai-motion-v11-miku`.
+- This is a hand-drawn, stylized 2D SVG interpretation, not a 3D rig or frame-by-frame animation.

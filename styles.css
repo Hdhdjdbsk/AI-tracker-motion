@@ -259,3 +259,14 @@
   42%,58% { transform:translateY(3px); }
   82% { transform:translateY(0); }
 }
+
+/* V11: Miku Nakano-inspired anime trainer palette and readable anatomy. */
+.coach-visual{background:radial-gradient(ellipse at 50% 42%,#243b61 0%,#111a2b 72%);border-color:#49678f}
+.coach-label{fill:#9ed9f4;font-weight:900}
+.limb-dark{stroke:#17243c;stroke-width:17}
+.limb-skin{stroke:#f2c4a7;stroke-width:10}
+.arm-dark{stroke-width:14}.arm-skin{stroke-width:9}
+#trainerStanding .limb-accent{stroke:#4b9ec7}
+#standTorso path:first-child,#floorTorso path:first-child,#supineTorso path:first-child{stroke:#17243c;stroke-width:3}
+#standTorso path:nth-child(2),#floorTorso path:nth-child(2),#supineTorso path:nth-child(2){stroke:#b8e9fa}
+.coach-visual::after{content:'MIKU NAKANO';position:absolute;left:12px;top:10px;color:#c7eaff;font-size:9px;font-weight:900;letter-spacing:1.4px;opacity:.85;pointer-events:none}
