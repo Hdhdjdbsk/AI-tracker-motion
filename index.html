@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d0a"><meta name="description" content="AI Motion — camera-assisted bodyweight training and progress tracking"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>AI Motion</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><img src="icon-192.png" alt=""/><div><b>AI MOTION</b><small>YOUR FORM. YOUR PROGRESS.</small></div></div><button id="historyBtn" class="ghost">History</button></header>
+<main>
+<section id="homeView" class="view">
+  <div class="hero"><div><span class="eyebrow">AI FITNESS COACH</span><h1>Move better.<br><em>Get stronger.</em></h1><p>Camera-guided bodyweight training, repetition counting and form cues.</p></div><div class="hero-mark">⌁</div></div>
+  <div class="stats"><div><strong id="totalWorkouts">0</strong><small>WORKOUTS</small></div><div><strong id="totalReps">0</strong><small>TOTAL REPS</small></div><div><strong id="totalMinutes">0</strong><small>MINUTES</small></div></div>
+  <div class="section-head"><div><span class="eyebrow">CHOOSE YOUR MODE</span><h2>Start training</h2></div></div>
+  <div class="mode-grid"><button class="mode-card" id="freeMode"><span class="mode-icon">◎</span><b>Free training</b><small>Choose any exercise</small></button><button class="mode-card" id="routineMode"><span class="mode-icon">▤</span><b>Workout routine</b><small>Follow a guided sequence</small></button></div>
+  <div class="section-head"><div><span class="eyebrow">YOUR EXERCISES</span><h2>Exercise library</h2></div><span class="pill">16 MOVES</span></div>
+  <div id="exerciseList" class="exercise-grid"></div>
+  <div class="tip"><b>Camera setup</b><p>Place your phone far enough away to keep the tracked body parts visible. Use a side view for push-ups and most floor exercises; use a front view for jumping jacks. Camera feedback is an estimate, not a medical or professional coaching assessment.</p></div>
+</section>
+<section id="sessionView" class="view hidden">
+  <button id="backHome" class="back">← Back</button>
+  <div class="session-title"><div><span class="eyebrow" id="sessionModeLabel">FREE TRAINING</span><h1 id="exerciseTitle">Push-ups</h1><p id="exerciseHint">Keep your body in one straight line.</p></div><span class="pill" id="sessionStep"></span></div>
+  <div class="camera-wrap"><video id="camera" autoplay playsinline muted></video><canvas id="overlay"></canvas><div id="cameraMessage" class="camera-message">Camera preview will appear here</div><div class="camera-tag">POSE TRACKING</div></div>
+  <div class="live-stats"><div><small>REPS</small><strong id="repCount">0</strong></div><div><small>TIME</small><strong id="timer">00:00</strong></div><div><small>FORM</small><strong id="formStatus">WAITING</strong></div></div>
+  <div id="feedback" class="feedback">Set your phone in position, then start the camera.</div>
+  <div class="target-row"><label for="targetInput">Target</label><input id="targetInput" type="number" min="1" max="999" value="12"><span id="targetUnit">reps</span><button id="targetApply" class="small-btn">Apply</button></div>
+  <div class="session-actions"><button id="cameraStart" class="primary">Start camera</button><button id="pauseBtn" class="secondary" disabled>Pause</button><button id="finishBtn" class="danger" disabled>Finish</button></div>
+  <p class="fineprint">Keep your full movement area visible. Stop if you feel pain, dizziness or unusual shortness of breath.</p>
+</section>
+<section id="historyView" class="view hidden"><button id="historyBack" class="back">← Back</button><span class="eyebrow">YOUR PROGRESS</span><h1>Workout history</h1><div id="historyList" class="history-list"></div><button id="clearHistory" class="text-btn">Clear workout history</button></section>
+<section id="routineView" class="view hidden"><button id="routineBack" class="back">← Back</button><span class="eyebrow">BEGINNER PLAN</span><h1>Build your session</h1><p class="muted">Choose exercises and set a target. You can skip, repeat or rest between exercises.</p><div id="routineList" class="routine-list"></div><div class="routine-controls"><label>Rest between exercises <select id="restSelect"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="45">45 sec</option><option value="60">60 sec</option></select></label><button id="startRoutine" class="primary">Start routine</button></div></section>
+</main>
+<div id="restModal" class="modal hidden"><div class="modal-card"><span class="eyebrow">RECOVERY</span><h2>Take a short rest</h2><strong id="restCountdown">30</strong><p>Next up: <b id="nextExerciseName"></b></p><button id="skipRest" class="primary">Continue now</button></div></div>
+<div id="toast" class="toast hidden"></div>
+<script type="module" src="app.js"></script>
+</body></html>

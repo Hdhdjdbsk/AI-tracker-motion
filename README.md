@@ -1,0 +1,18 @@
+# AI Motion — Android-installable PWA
+
+This is a Progressive Web App designed for Android Chrome. It uses the front camera and MediaPipe Pose Landmarker in the browser for experimental pose tracking, basic repetition estimates, simple movement cues, timers, and local workout history.
+
+## Install on your Samsung phone
+
+1. Upload the contents of this folder to a GitHub repository (the files should be at the repository root).
+2. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+3. Wait for GitHub Pages to publish the site. Open the published HTTPS URL in Chrome on your phone.
+4. Allow camera permission. In Chrome's menu choose **Install app** (or **Add to Home screen** if Install app is not offered). The AI Motion icon will appear on the home screen.
+
+## Important
+
+- First use requires internet access to download the MediaPipe runtime and pose model. The app shell and saved workout history are cached/stored locally; camera pose tracking is not guaranteed to work offline.
+- Camera access requires HTTPS or localhost. GitHub Pages supplies HTTPS.
+- Pose estimation is a prototype, not a validated trainer. Rep detection and cues are heuristic and may miscount, especially for burpees, bicycle crunches, mountain climbers, and exercises where the body is partly hidden. The app cannot reliably judge every safety-critical technique issue.
+- Use the side view for push-ups, planks, bridges, crunches, sit-ups and wall sits; use a front view for jumping jacks and high knees. Keep the relevant joints visible and the phone stable.
+- Workout history is stored in this browser's local storage. Clearing browser site data removes it.
