@@ -22,3 +22,10 @@ V4 stability fix: skeleton connections are defined locally rather than relying o
 
 
 Version 5 update: added exercise-specific looping animated visual guides, phase captions, replay and pause/resume controls. The camera tracking and workout history code are preserved from V4.
+
+
+## V8 demonstration animation fix
+- Corrected the CSS selectors: the exercise class is applied directly to the coach visual container, so animation rules now target its SVG character descendants correctly.
+- Added visible joint movement for push-ups, squats, lunges, jumping jacks, mountain climbers, high knees and other exercise demos.
+- Pause, resume and replay remain available.
+- Pose tracking and workout history code are unchanged from the V7 package.
