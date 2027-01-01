@@ -20,6 +20,7 @@
 /* V4: use available viewport and avoid relying on a library-only connection constant */
 @media(max-width:649px){main:has(#sessionView:not(.hidden)){padding:6px 8px calc(12px + env(safe-area-inset-bottom));}.topbar:has(~ main #sessionView:not(.hidden)){height:54px;padding:6px 12px}.camera-wrap{height:calc(100svh - 300px);min-height:300px;width:100%;margin:6px 0 8px;border-radius:12px}.camera-wrap video,.camera-wrap canvas{object-fit:contain}.session-title h1{font-size:26px}.camera-help{font-size:10px;margin-bottom:6px}.demo-btn{padding:9px;margin-bottom:8px}.live-stats div{padding:9px}.live-stats strong{font-size:22px}.feedback{padding:9px;margin:7px 0;min-height:38px}.session-actions{margin-top:9px}}
 
+/* V8 legacy animation rules (superseded by V9). */
 /* V8: reliable exercise-specific anime trainer animation.
    The demo class is applied to #coachVisual itself, so selectors must target
    descendants from .coach-visual.demo-*, not .demo-* as an ancestor. */
@@ -82,3 +83,110 @@
 @keyframes ninja-arm-swing{from{transform:rotate(-32deg)}to{transform:rotate(36deg)}}
 @keyframes ninja-burpee{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(17px) scale(.93)}65%{transform:translateY(6px) scale(.98)}}
 @media(prefers-reduced-motion:reduce){.coach-figure,#ninjaHead,#ninjaTorso,#ninjaFrontArm,#ninjaBackArm,#ninjaFrontLeg,#ninjaBackLeg{animation-duration:4s!important}}
+
+
+/* V9: rebuild the demo around anatomically separate standing and floor poses. */
+.coach-svg{width:100%;height:100%;min-height:190px;display:block;overflow:hidden}
+.trainer-standing,.trainer-floor{transform-box:view-box}
+.trainer-floor{display:none}
+.limb-dark{fill:none;stroke:#263448;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.limb-skin{fill:none;stroke:#d99a73;stroke-width:10;stroke-linecap:round}
+.limb-accent{fill:none;stroke:#159447;stroke-width:10;stroke-linecap:round}
+.arm-dark{stroke-width:13}.arm-skin{stroke-width:9}
+#standFrontArm,#standBackArm,#standFrontLeg,#standBackLeg,#standTorso,#standHead,
+#floorFrontArm,#floorBackArm,#floorFrontLeg,#floorLegBack,#floorTorso,#floorHead{transform-box:view-box;will-change:transform}
+#standFrontArm{transform-origin:175px 58px}#standBackArm{transform-origin:145px 58px}
+#standFrontLeg{transform-origin:151px 104px}#standBackLeg{transform-origin:166px 104px}
+#standTorso{transform-origin:160px 104px}#standHead{transform-origin:160px 50px}
+#floorFrontArm{transform-origin:91px 116px}#floorBackArm{transform-origin:91px 111px}
+#floorFrontLeg{transform-origin:161px 125px}#floorLegBack{transform-origin:164px 126px}
+#floorTorso{transform-origin:165px 126px}#floorHead{transform-origin:80px 116px}
+.coach-visual.demo-push-ups .trainer-standing,.coach-visual.demo-plank .trainer-standing,
+.coach-visual.demo-mountain-climbers .trainer-standing,.coach-visual.demo-crunches .trainer-standing,
+.coach-visual.demo-sit-ups .trainer-standing,.coach-visual.demo-bicycle-crunches .trainer-standing,
+.coach-visual.demo-glute-bridges .trainer-standing,.coach-visual.demo-knee-push-ups .trainer-standing,
+.coach-visual.demo-diamond-push-ups .trainer-standing,.coach-visual.demo-pike-push-ups .trainer-standing{display:none}
+.coach-visual.demo-push-ups .trainer-floor,.coach-visual.demo-plank .trainer-floor,
+.coach-visual.demo-mountain-climbers .trainer-floor,.coach-visual.demo-crunches .trainer-floor,
+.coach-visual.demo-sit-ups .trainer-floor,.coach-visual.demo-bicycle-crunches .trainer-floor,
+.coach-visual.demo-glute-bridges .trainer-floor,.coach-visual.demo-knee-push-ups .trainer-floor,
+.coach-visual.demo-diamond-push-ups .trainer-floor,.coach-visual.demo-pike-push-ups .trainer-floor{display:block}
+/* Push-up: elbows flex and chest travels down while the legs remain aligned. */
+.coach-visual.demo-push-ups #floorTorso,.coach-visual.demo-knee-push-ups #floorTorso,.coach-visual.demo-diamond-push-ups #floorTorso{animation:floor-chest-lower 1.7s ease-in-out infinite}
+.coach-visual.demo-push-ups #floorFrontArm,.coach-visual.demo-push-ups #floorBackArm,
+.coach-visual.demo-knee-push-ups #floorFrontArm,.coach-visual.demo-knee-push-ups #floorBackArm,
+.coach-visual.demo-diamond-push-ups #floorFrontArm,.coach-visual.demo-diamond-push-ups #floorBackArm{animation:push-elbows 1.7s ease-in-out infinite}
+.coach-visual.demo-plank #floorTorso{animation:plank-breathe 2.5s ease-in-out infinite}
+.coach-visual.demo-mountain-climbers #floorFrontLeg{animation:climber-leg-a .75s ease-in-out infinite alternate}
+.coach-visual.demo-mountain-climbers #floorLegBack{animation:climber-leg-b .75s ease-in-out infinite alternate}
+.coach-visual.demo-mountain-climbers #floorTorso{animation:climber-core .75s ease-in-out infinite alternate}
+.coach-visual.demo-crunches #floorTorso,.coach-visual.demo-sit-ups #floorTorso,.coach-visual.demo-bicycle-crunches #floorTorso{animation:ab-curl 1.9s ease-in-out infinite}
+.coach-visual.demo-crunches #floorHead,.coach-visual.demo-sit-ups #floorHead,.coach-visual.demo-bicycle-crunches #floorHead{animation:head-curl 1.9s ease-in-out infinite}
+.coach-visual.demo-glute-bridges #floorTorso{animation:bridge-lift 1.9s ease-in-out infinite}
+.coach-visual.demo-glute-bridges #floorFrontLeg,.coach-visual.demo-glute-bridges #floorLegBack{animation:bridge-knee 1.9s ease-in-out infinite}
+/* Standing exercises. Joint rotations pivot at shoulders, hips and knees. */
+.coach-visual.demo-squats #standTorso,.coach-visual.demo-wall-sit #standTorso{animation:squat-torso 2s ease-in-out infinite}
+.coach-visual.demo-squats #standFrontLeg,.coach-visual.demo-squats #standBackLeg,.coach-visual.demo-wall-sit #standFrontLeg,.coach-visual.demo-wall-sit #standBackLeg{animation:squat-legs 2s ease-in-out infinite}
+.coach-visual.demo-squats #standHead,.coach-visual.demo-lunges #standHead{animation:head-nod 2s ease-in-out infinite}
+.coach-visual.demo-lunges #standFrontLeg{animation:lunge-front 2s ease-in-out infinite}
+.coach-visual.demo-lunges #standBackLeg{animation:lunge-back 2s ease-in-out infinite}
+.coach-visual.demo-lunges #standTorso{animation:lunge-body 2s ease-in-out infinite}
+.coach-visual.demo-jumping-jacks #standFrontArm,.coach-visual.demo-jumping-jacks #standBackArm{animation:jack-arms 1.5s ease-in-out infinite}
+.coach-visual.demo-jumping-jacks #standFrontLeg,.coach-visual.demo-jumping-jacks #standBackLeg{animation:jack-legs 1.5s ease-in-out infinite}
+.coach-visual.demo-jumping-jacks #standTorso{animation:jack-bounce 1.5s ease-in-out infinite}
+.coach-visual.demo-high-knees #standFrontLeg{animation:high-knee-a .65s ease-in-out infinite alternate}
+.coach-visual.demo-high-knees #standBackLeg{animation:high-knee-b .65s ease-in-out infinite alternate}
+.coach-visual.demo-high-knees #standFrontArm,.coach-visual.demo-high-knees #standBackArm{animation:run-arms .65s ease-in-out infinite alternate}
+.coach-visual.demo-burpees #standTorso{animation:burpee-body 2.5s ease-in-out infinite}
+.coach-visual.demo-burpees #standFrontLeg,.coach-visual.demo-burpees #standBackLeg{animation:burpee-legs 2.5s ease-in-out infinite}
+.coach-visual.demo-paused *{animation-play-state:paused!important}
+@keyframes floor-chest-lower{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+@keyframes push-elbows{0%,100%{transform:rotate(0)}50%{transform:rotate(-17deg)}}
+@keyframes plank-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
+@keyframes climber-leg-a{from{transform:rotate(0)}to{transform:rotate(-48deg)}}
+@keyframes climber-leg-b{from{transform:rotate(35deg)}to{transform:rotate(-8deg)}}
+@keyframes climber-core{from{transform:translateY(0)}to{transform:translateY(3px)}}
+@keyframes ab-curl{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg) translateY(-4px)}}
+@keyframes head-curl{0%,100%{transform:rotate(0)}50%{transform:rotate(-15deg) translateY(-3px)}}
+@keyframes bridge-lift{0%,100%{transform:translateY(8px)}50%{transform:translateY(-12px)}}
+@keyframes bridge-knee{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes squat-torso{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(12px) rotate(5deg)}}
+@keyframes squat-legs{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+@keyframes head-nod{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes lunge-front{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
+@keyframes lunge-back{0%,100%{transform:rotate(0)}50%{transform:rotate(25deg)}}
+@keyframes lunge-body{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes jack-arms{0%,100%{transform:rotate(0)}50%{transform:rotate(-125deg)}}
+@keyframes jack-legs{0%,100%{transform:rotate(0)}50%{transform:rotate(25deg)}}
+@keyframes jack-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes high-knee-a{0%{transform:rotate(0)}100%{transform:rotate(-65deg)}}
+@keyframes high-knee-b{0%{transform:rotate(30deg)}100%{transform:rotate(-10deg)}}
+@keyframes run-arms{0%{transform:rotate(-35deg)}100%{transform:rotate(35deg)}}
+@keyframes burpee-body{0%,15%,100%{transform:translateY(0)}35%,60%{transform:translateY(12px) rotate(12deg)}80%{transform:translateY(-3px)}}
+@keyframes burpee-legs{0%,15%,100%{transform:rotate(0)}35%,60%{transform:rotate(38deg)}80%{transform:rotate(-8deg)}}
+
+/* Supine pose for abdominal and bridge demonstrations. */
+.trainer-supine{display:none}
+#supineTorso,#supineHead,#supineLegBack,#supineLegFront,#supineArmBack,#supineArmFront{transform-box:view-box;will-change:transform}
+#supineTorso{transform-origin:163px 132px}#supineHead{transform-origin:80px 136px}
+#supineLegBack,#supineLegFront{transform-origin:160px 130px}
+#supineArmBack,#supineArmFront{transform-origin:90px 130px}
+.coach-visual.demo-crunches .trainer-standing,.coach-visual.demo-sit-ups .trainer-standing,.coach-visual.demo-bicycle-crunches .trainer-standing,.coach-visual.demo-glute-bridges .trainer-standing,
+.coach-visual.demo-crunches .trainer-floor,.coach-visual.demo-sit-ups .trainer-floor,.coach-visual.demo-bicycle-crunches .trainer-floor,.coach-visual.demo-glute-bridges .trainer-floor{display:none}
+.coach-visual.demo-crunches .trainer-supine,.coach-visual.demo-sit-ups .trainer-supine,.coach-visual.demo-bicycle-crunches .trainer-supine,.coach-visual.demo-glute-bridges .trainer-supine{display:block}
+.coach-visual.demo-crunches #supineTorso,.coach-visual.demo-sit-ups #supineTorso{animation:supine-curl 1.9s ease-in-out infinite}
+.coach-visual.demo-crunches #supineHead,.coach-visual.demo-sit-ups #supineHead{animation:supine-head 1.9s ease-in-out infinite}
+.coach-visual.demo-bicycle-crunches #supineTorso{animation:supine-twist 1.3s ease-in-out infinite alternate}
+.coach-visual.demo-bicycle-crunches #supineLegBack{animation:bicycle-leg-a 1.3s ease-in-out infinite alternate}
+.coach-visual.demo-bicycle-crunches #supineLegFront{animation:bicycle-leg-b 1.3s ease-in-out infinite alternate}
+.coach-visual.demo-glute-bridges #supineTorso{animation:supine-bridge 1.9s ease-in-out infinite}
+.coach-visual.demo-glute-bridges #supineLegBack,.coach-visual.demo-glute-bridges #supineLegFront{animation:supine-knee 1.9s ease-in-out infinite}
+.coach-visual.demo-pike-push-ups #floorTorso{animation:pike-hips 1.8s ease-in-out infinite}
+@keyframes supine-curl{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg) translateY(-5px)}}
+@keyframes supine-head{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes supine-twist{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes bicycle-leg-a{from{transform:rotate(-25deg)}to{transform:rotate(30deg)}}
+@keyframes bicycle-leg-b{from{transform:rotate(30deg)}to{transform:rotate(-25deg)}}
+@keyframes supine-bridge{0%,100%{transform:translateY(7px)}50%{transform:translateY(-13px)}}
+@keyframes supine-knee{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes pike-hips{0%,100%{transform:rotate(-12deg) translateY(-3px)}50%{transform:rotate(-23deg) translateY(-8px)}}

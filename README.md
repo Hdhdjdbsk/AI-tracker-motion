@@ -29,3 +29,10 @@ Version 5 update: added exercise-specific looping animated visual guides, phase 
 - Added visible joint movement for push-ups, squats, lunges, jumping jacks, mountain climbers, high knees and other exercise demos.
 - Pause, resume and replay remain available.
 - Pose tracking and workout history code are unchanged from the V7 package.
+
+
+## V9 animation rebuild
+- Replaced the previous single-pose rotating figure with a fictional anime fitness trainer built from separate standing and floor poses.
+- Added independent joint movement for push-ups, squats, lunges, jumping jacks, high knees, mountain climbers, crunches, bridges and related exercises.
+- Preserved the camera pose tracker, workout history and existing workout flows.
+- Bumped the service-worker cache to `ai-motion-v9`.

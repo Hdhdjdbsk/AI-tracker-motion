@@ -31,32 +31,37 @@
 <section id="routineView" class="view hidden"><button id="routineBack" class="back">← Back</button><span class="eyebrow">BEGINNER PLAN</span><h1>Build your session</h1><p class="muted">Choose exercises and set a target. You can skip, repeat or rest between exercises.</p><div id="routineList" class="routine-list"></div><div class="routine-controls"><label>Rest between exercises <select id="restSelect"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="45">45 sec</option><option value="60">60 sec</option></select></label><button id="startRoutine" class="primary">Start routine</button></div></section>
 </main>
 <div id="demoModal" class="modal hidden"><div class="modal-card demo-card"><button id="closeDemo" class="close-demo" aria-label="Close demonstration">×</button><span class="eyebrow">OPTIONAL TRAINER GUIDE</span><h2 id="demoTitle">Exercise demonstration</h2><div class="coach-visual" id="coachVisual" aria-label="Animated exercise demonstration">
-<svg class="coach-svg" id="coachSvg" viewBox="0 0 320 190" role="img" aria-label="Animated anime ninja exercise trainer">
+<svg class="coach-svg" id="coachSvg" viewBox="0 0 320 190" role="img" aria-label="Animated fictional anime fitness trainer">
  <defs>
-  <linearGradient id="ninjaOrange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb13b"/><stop offset="1" stop-color="#e65b16"/></linearGradient>
-  <linearGradient id="ninjaHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff06a"/><stop offset="1" stop-color="#f39a16"/></linearGradient>
+  <linearGradient id="trainerTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8aff9a"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
+  <linearGradient id="trainerHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f2ff"/><stop offset="1" stop-color="#7894b5"/></linearGradient>
  </defs>
- <path class="coach-floor" d="M20 166H300"/>
- <g id="coachFigure" class="coach-figure">
-  <g id="ninjaBackLeg"><path d="M151 112 Q163 129 176 143 L188 160" fill="none" stroke="#171d2a" stroke-width="17" stroke-linecap="round"/><path d="M188 158 L207 161" fill="none" stroke="#f0b68d" stroke-width="12" stroke-linecap="round"/><path d="M177 139 L189 153" fill="none" stroke="#ff9c24" stroke-width="12" stroke-linecap="round"/></g>
-  <g id="ninjaFrontLeg"><path d="M143 111 Q133 132 126 148 L111 161" fill="none" stroke="#171d2a" stroke-width="18" stroke-linecap="round"/><path d="M111 160 L91 162" fill="none" stroke="#f0b68d" stroke-width="12" stroke-linecap="round"/><path d="M130 139 L122 153" fill="none" stroke="#ff9c24" stroke-width="12" stroke-linecap="round"/></g>
-  <g id="ninjaBackArm"><path d="M143 72 Q121 86 112 106 L101 119" fill="none" stroke="#171d2a" stroke-width="13" stroke-linecap="round"/><path d="M112 105 L101 119" fill="none" stroke="#f0b68d" stroke-width="9" stroke-linecap="round"/></g>
-  <g id="ninjaTorso"><path d="M137 65 Q151 57 166 68 L173 111 Q157 122 137 111 L129 81Z" fill="url(#ninjaOrange)" stroke="#252b3b" stroke-width="3"/><path d="M135 83 Q153 92 170 83" fill="none" stroke="#252b3b" stroke-width="5"/><path d="M146 68 L151 109" stroke="#ffd06b" stroke-width="3"/><path d="M132 75 L122 83 L130 91" fill="none" stroke="#171d2a" stroke-width="7"/></g>
-  <g id="ninjaFrontArm"><path d="M164 73 Q184 83 192 99 L204 111" fill="none" stroke="#171d2a" stroke-width="14" stroke-linecap="round"/><path d="M192 99 L204 111" fill="none" stroke="#f0b68d" stroke-width="10" stroke-linecap="round"/><path d="M200 108 L210 113" stroke="#f0b68d" stroke-width="8" stroke-linecap="round"/></g>
-  <g id="ninjaHead">
-   <path d="M128 42 Q126 19 149 17 Q173 17 178 39 L171 61 Q151 72 133 57Z" fill="#f0b68d" stroke="#252b3b" stroke-width="2"/>
-   <path d="M128 39 L116 24 L133 29 L125 10 L145 24 L150 5 L159 23 L177 12 L171 31 L188 26 L174 43Z" fill="url(#ninjaHair)" stroke="#9c5a12" stroke-width="2" stroke-linejoin="round"/>
-   <path d="M127 35 Q151 28 177 36 L175 45 Q151 41 128 46Z" fill="#273347" stroke="#111827" stroke-width="2"/>
-   <path d="M145 35 L161 35 L159 43 L145 43Z" fill="#b7c5cf"/><path d="M150 36 L155 42 L160 36" fill="none" stroke="#273347" stroke-width="1.8"/>
-   <path d="M137 49 Q143 45 149 49 M158 49 Q165 45 170 49" stroke="#28222a" stroke-width="2" fill="none"/>
-   <ellipse cx="145" cy="51" rx="3" ry="2" fill="#26384a"/><ellipse cx="163" cy="51" rx="3" ry="2" fill="#26384a"/>
-   <path d="M151 56 Q156 59 161 55" fill="none" stroke="#9a4e3b" stroke-width="1.5"/>
-   <path d="M133 55 l8 3 M132 59 l8 3 M165 58 l8 -3 M166 62 l8 -3" stroke="#a64e3c" stroke-width="1.5"/>
-  </g>
-  <path d="M132 112 Q153 119 174 112 L178 124 Q155 133 128 124Z" fill="#202b3c" stroke="#101722" stroke-width="2"/>
-  <path d="M88 164 Q101 156 116 162 L120 169 L87 170Z M184 163 Q198 156 211 162 L216 169 L184 170Z" fill="#202b3c" stroke="#101722" stroke-width="2"/>
+ <path class="coach-floor" d="M18 168H302"/>
+ <g id="trainerStanding" class="trainer-standing">
+  <g id="standBackLeg"><path d="M166 104 L180 135 L183 161" class="limb-dark"/><path d="M183 161 L198 164" class="limb-skin"/><path d="M170 122 L183 137" class="limb-accent"/></g>
+  <g id="standFrontLeg"><path d="M151 104 L141 135 L139 161" class="limb-dark"/><path d="M139 161 L124 164" class="limb-skin"/><path d="M147 121 L141 138" class="limb-accent"/></g>
+  <g id="standBackArm"><path d="M145 58 L128 78 L132 99" class="limb-dark arm-dark"/><path d="M132 99 L135 105" class="limb-skin arm-skin"/></g>
+  <g id="standFrontArm"><path d="M175 58 L193 78 L189 99" class="limb-dark arm-dark"/><path d="M189 99 L186 105" class="limb-skin arm-skin"/></g>
+  <g id="standTorso"><path d="M145 52 Q160 45 175 52 L179 104 Q160 113 141 104Z" fill="url(#trainerTop)" stroke="#153b25" stroke-width="3"/><path d="M151 61 L169 61 M151 73 L169 73" stroke="#d5ffe0" stroke-width="2" opacity=".8"/><path d="M142 100 Q160 106 178 100 L177 113 Q160 120 143 113Z" fill="#263448"/></g>
+  <g id="standHead"><circle cx="160" cy="34" r="15" fill="#d99a73" stroke="#263448" stroke-width="2"/><path d="M146 30 L137 17 L151 22 L150 8 L160 20 L171 8 L169 24 L185 17 L176 34 Q160 25 145 36Z" fill="url(#trainerHair)" stroke="#42566d" stroke-width="2"/><path d="M148 36 Q160 31 174 36" stroke="#263448" stroke-width="4"/><circle cx="154" cy="38" r="1.8" fill="#17212b"/><circle cx="166" cy="38" r="1.8" fill="#17212b"/></g>
  </g>
- <text class="coach-label" x="208" y="18">NINJA TRAINER</text>
+ <g id="trainerFloor" class="trainer-floor">
+  <g id="floorLegBack"><path d="M164 126 Q192 132 221 139 L264 139" class="limb-dark"/><path d="M264 139 L278 139" class="limb-skin"/></g>
+  <g id="floorLegFront"><path d="M161 125 Q190 141 214 151 L258 151" class="limb-dark"/><path d="M258 151 L273 151" class="limb-skin"/></g>
+  <g id="floorTorso"><path d="M83 106 Q119 99 165 115 L171 136 Q124 143 82 126Z" fill="url(#trainerTop)" stroke="#153b25" stroke-width="3"/><path d="M100 115 L148 126" stroke="#d5ffe0" stroke-width="3" opacity=".75"/></g>
+  <g id="floorBackArm"><path d="M91 111 L112 132 L132 144" class="limb-dark arm-dark"/><path d="M132 144 L142 147" class="limb-skin arm-skin"/></g>
+  <g id="floorFrontArm"><path d="M91 116 L111 140 L131 153" class="limb-dark arm-dark"/><path d="M131 153 L142 156" class="limb-skin arm-skin"/></g>
+  <g id="floorHead"><circle cx="66" cy="111" r="14" fill="#d99a73" stroke="#263448" stroke-width="2"/><path d="M54 105 L47 92 L60 98 L61 85 L70 98 L82 89 L78 105Z" fill="url(#trainerHair)" stroke="#42566d" stroke-width="2"/><path d="M58 114 L70 114" stroke="#263448" stroke-width="2"/><circle cx="60" cy="109" r="1.8" fill="#17212b"/></g>
+ </g>
+ <g id="trainerSupine" class="trainer-supine">
+  <g id="supineLegBack"><path d="M160 130 Q181 106 207 119 L244 145" class="limb-dark"/><path d="M244 145 L260 150" class="limb-skin"/></g>
+  <g id="supineLegFront"><path d="M160 130 Q183 113 204 132 L239 156" class="limb-dark"/><path d="M239 156 L255 160" class="limb-skin"/></g>
+  <g id="supineTorso"><path d="M82 123 Q119 111 163 122 L169 141 Q123 149 82 140Z" fill="url(#trainerTop)" stroke="#153b25" stroke-width="3"/><path d="M102 128 L148 135" stroke="#d5ffe0" stroke-width="3" opacity=".75"/></g>
+  <g id="supineArmBack"><path d="M90 125 L74 111 L62 104" class="limb-dark arm-dark"/><path d="M62 104 L54 102" class="limb-skin arm-skin"/></g>
+  <g id="supineArmFront"><path d="M91 135 L74 119 L62 114" class="limb-dark arm-dark"/><path d="M62 114 L54 112" class="limb-skin arm-skin"/></g>
+  <g id="supineHead"><circle cx="67" cy="132" r="14" fill="#d99a73" stroke="#263448" stroke-width="2"/><path d="M54 126 L47 113 L60 119 L61 106 L70 119 L82 110 L78 127Z" fill="url(#trainerHair)" stroke="#42566d" stroke-width="2"/><path d="M58 135 L70 135" stroke="#263448" stroke-width="2"/><circle cx="60" cy="130" r="1.8" fill="#17212b"/></g>
+ </g>
+ <text class="coach-label" x="211" y="18">AI MOTION TRAINER</text>
 </svg></div>
 <div class="demo-progress"><span id="demoPhase">Starting position</span><span id="demoCycle">LOOPING DEMO</span></div>
 <div class="demo-controls"><button id="demoReplay" class="secondary">↻ Replay</button><button id="demoPause" class="secondary">Ⅱ Pause</button></div><p id="demoIntro" class="muted"></p><ol id="demoSteps" class="demo-steps"></ol><p class="demo-note">Animated visual guide. Follow the movement slowly, then close this guide to start your camera-tracked set.</p><button id="demoStart" class="primary">Start training</button></div></div>
