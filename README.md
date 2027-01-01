@@ -19,3 +19,6 @@ This is a Progressive Web App designed for Android Chrome. It uses the front cam
 
 
 V4 stability fix: skeleton connections are defined locally rather than relying on a non-existent PoseLandmarker.POSE_CONNECTIONS property in the Tasks Vision API. This prevents drawing from throwing during every inference frame. Cache name bumped to ai-motion-v4.
+
+
+Version 5 update: added exercise-specific looping animated visual guides, phase captions, replay and pause/resume controls. The camera tracking and workout history code are preserved from V4.
